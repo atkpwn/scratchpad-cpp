@@ -1,0 +1,12 @@
+#+title: C++ Scratchpad
+
+* Setup
+  #+begin_src shell
+    direnv allow
+  #+end_src
+
+* Build
+  #+begin_src shell
+    cmake --preset debug
+    cmake --build --preset debug
+  #+end_src
