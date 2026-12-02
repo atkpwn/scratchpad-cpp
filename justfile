@@ -4,7 +4,11 @@ configure preset="debug":
 
 [group('dev')]
 build preset="debug": configure
-    cmake --build --preset {{preset}} -j $(nproc)
+    cmake --build --preset {{preset}} --parallel $(nproc)
+
+[group('dev')]
+test preset="debug": build
+    ctest --preset {{preset}} --parallel $(nproc)
 
 [group('dev')]
 run preset="debug": (build preset)
